@@ -7,7 +7,8 @@ PWA para rellenar y generar el **DIN** (*INFORME DE VERTICALES*) de DIGI FTTH, t
 - Genera un PDF A4 con el mismo diseño que la plantilla de DIGI (logo, cabecera, cajas de portal, riser con sus plantas, CTO´s y pie).
 - El documento se adapta a los datos reales: cualquier número de portales/verticales (4 por hoja, como la plantilla) y de plantas. Si no caben, sigue en otra hoja.
 - Cada CTO y cada CD (CDP en planta) tiene un color. Las puertas de cada planta se asignan a su caja y salen marcadas con ese color.
-- En la planta donde se instala una CD se indica el nº de fusiones.
+- En la planta donde se instala una CD o una CTO, el cuadro del riser lleva un check. En las CD se indica también el nº de fusiones.
+- Un portal puede tener varias verticales: cada una es una columna con su nº de riser (R1, R2…) y sus CD. Cada CD indica a qué CTO va, y esa CTO aparece en CTO´s de su vertical aunque esté en otra.
 - Campos propios de contactos (presidente, portero, administrador…) y notas.
 - Catálogos: cajas CDP4, CDP8, HTTB001, HTTB002, MOD32, MOD48, RACKFTTH; riser 16/24/32/48 FO, RACKFTTH, A DEMANDA. Las CD se numeran CD1…CDX.
 - DIN de celador: metros de riser por portal y módulo cliente del que depende.

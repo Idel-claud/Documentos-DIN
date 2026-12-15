@@ -19,6 +19,7 @@
     border: '#385D8A',  // borde de cajas de portal y cuadros
     line: '#4A7EBB',    // riser y líneas horizontales
     field: '#000000',   // borde y texto de los campos
+    check: '#1E7B34',   // check de planta con CD/CTO
   };
 
   // Paleta de "rotulador" para asociar pisos a cada CTO / CD.
@@ -262,7 +263,7 @@
     const filasPortal = [
       ['PORTAL:', portal.nombre, 10],
       ['UIS:', txt(portal.uis) || (uisPortal(portal) || ''), 10],
-      ['RISER:', portal.riser, 7.5],
+      ['RISER:', [txt(portal.vertical) ? `R${txt(portal.vertical)}` : '', txt(portal.riser)].filter(Boolean).join(' · '), 7.5],
     ];
     if (pg.conMetros) filasPortal.push(['M. RISER:', txt(portal.metros) ? `${txt(portal.metros)} m` : '', 7.5]);
     filasPortal.forEach(([et, val, size], k) => {
@@ -315,6 +316,12 @@
 
       // cuadro del riser
       p.rect(riserX - sq / 2, yS - sq / 2, sq, sq, { fill: C.fill, stroke: C.border, lw: 0.6 });
+      // Check en las plantas donde se instala una CD o una CTO.
+      if (aqui.length) {
+        const k = sq * 0.5;
+        p.linea(riserX - k * 0.55, yS + k * 0.02, riserX - k * 0.12, yS + k * 0.45, { color: C.check, lw: 1.4 });
+        p.linea(riserX - k * 0.12, yS + k * 0.45, riserX + k * 0.6, yS - k * 0.5, { color: C.check, lw: 1.4 });
+      }
       if (aqui.length) {
         const fus = aqui.filter((c) => c.clase === 'CD' && txt(c.fusiones)).map((c) => `${txt(c.fusiones)} FUS.`);
         if (fus.length) p.texto(fus.join(' / '), riserX - sq / 2 - 3, yS + 2.5, { size: 7, bold: true, color: C.label, cal: true, align: 'right' });
@@ -337,11 +344,20 @@
     // ---- pie de columna: CTO´s (solo en la última hoja del grupo)
     if (pg.ultima) {
       p.texto('CTO´s', L + 13, 719, { size: 7.5, color: C.label, cal: true });
-      const ctos = portal.id ? cajas.filter((c) => c.clase === 'CTO' && c.portalId === portal.id) : [];
+      // CTO´s de esta vertical: las instaladas en ella y aquellas de las que cuelgan sus CD.
+      const ctos = [];
+      if (portal.id) {
+        for (const c of cajas) if (c.clase === 'CTO' && c.portalId === portal.id) ctos.push(c);
+        for (const cd of cajas) {
+          if (cd.clase !== 'CD' || cd.portalId !== portal.id || !cd.ctoId) continue;
+          const c = cajaPorId.get(cd.ctoId);
+          if (c && !ctos.includes(c)) ctos.push(c);
+        }
+      }
       campo(p, leftX, 723.5, leftW, 13);
       campo(p, rightX, 723.5, rightW, 13);
       if (ctos.length) {
-        const sinPlanta = ctos.find((c) => !c.plantaId);
+        const sinPlanta = ctos.find((c) => !c.plantaId && c.portalId === portal.id);
         textoCaja(p, sinPlanta ? sinPlanta.tipo || 'CTO' : 'CTO', leftX, 723.5, leftW, 13, { size: 9 });
         marcados(p, ctos.map((c) => ({ t: c.codigo, color: c.color })), rightX, 723.5, rightW, 13, 10);
       }
