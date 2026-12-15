@@ -12,6 +12,7 @@
   const TIPOS_CAJA = ['CDP4', 'CDP8', 'HTTB001', 'HTTB002', 'MOD32', 'MOD48', 'RACKFTTH'];
   const RISERS = ['16 FO', '24 FO', '32 FO', '48 FO', 'RACKFTTH', 'A DEMANDA'];
   const ROLES = ['Presidente', 'Administrador', 'Portero', 'Conserje', 'Vecino'];
+  const UBICACIONES = ['RITI', 'RITU', 'CUARTO CONTADORES', 'REGISTRO', 'GARAJE', 'FACHADA'];
 
   // ------------------------------------------------------------- almacenamiento
 
@@ -38,7 +39,7 @@
       id: uid(), tipo: 'fusionador', fecha: hoy(), equipo: '', gpon: '', localidad: '', nombre: '', modulo: '',
       contactos: [{ rol: 'Presidente', nombre: '', telefono: '' }], notas: '',
       cajas: [{ id: uid(), clase: 'CTO', codigo: '', tipo: 'HTTB001', color: R.PALETA[0], portalId: pid, plantaId: '', fusiones: '' }],
-      portales: [{ id: pid, nombre: '1', uis: '', riser: 'A DEMANDA', metros: '', plantas: [] }],
+      portales: [{ id: pid, nombre: '1', vertical: '', uis: '', riser: 'A DEMANDA', metros: '', plantas: [] }],
     };
   }
 
@@ -47,8 +48,8 @@
     const din = Object.assign({}, base, d);
     din.id = d.id || uid();
     din.contactos = d.contactos || [];
-    din.cajas = (d.cajas || []).map((c) => Object.assign({ id: uid(), clase: 'CTO', codigo: '', tipo: '', color: R.PALETA[0], portalId: '', plantaId: '', fusiones: '' }, c));
-    din.portales = (d.portales || []).map((p) => Object.assign({ id: uid(), nombre: '', uis: '', riser: '', metros: '' }, p, {
+    din.cajas = (d.cajas || []).map((c) => Object.assign({ id: uid(), clase: 'CTO', codigo: '', tipo: '', color: R.PALETA[0], portalId: '', plantaId: '', fusiones: '', ctoId: '', ubicacion: '' }, c));
+    din.portales = (d.portales || []).map((p) => Object.assign({ id: uid(), nombre: '', vertical: '', uis: '', riser: '', metros: '' }, p, {
       plantas: (p.plantas || []).map((pl) => Object.assign({ id: uid(), nombre: '' }, pl, {
         puertas: (pl.puertas || []).map((s) => Object.assign({ texto: '', cajaId: '' }, s)),
       })),
@@ -151,6 +152,7 @@
   function datalists() {
     return `<datalist id="dl-tipos">${TIPOS_CAJA.map((t) => `<option value="${t}">`).join('')}</datalist>
       <datalist id="dl-riser">${RISERS.map((t) => `<option value="${t}">`).join('')}</datalist>
+      <datalist id="dl-ubic">${UBICACIONES.map((t) => `<option value="${t}">`).join('')}</datalist>
       <datalist id="dl-roles">${ROLES.map((t) => `<option value="${t}">`).join('')}</datalist>`;
   }
 
@@ -187,6 +189,11 @@
       </div>`;
   }
 
+  /** "Portal 4" o "Portal 4 · Riser 2" si el portal tiene varias verticales. */
+  function nombreVertical(p) {
+    return `Portal ${p.nombre || '?'}${p.vertical ? ' · Riser ' + p.vertical : ''}`;
+  }
+
   function opcionesPlantas(portalId, sel) {
     const p = din.portales.find((x) => x.id === portalId);
     const ops = [`<option value="">— Sin planta (al pie, CTO´s)</option>`];
@@ -211,9 +218,14 @@
         <div class="rejilla">
           <label>Portal<select data-bind="cajas.${i}.portalId" data-repinta>
             <option value="">—</option>
-            ${din.portales.map((p) => `<option value="${esc(p.id)}" ${p.id === c.portalId ? 'selected' : ''}>Portal ${esc(p.nombre || '?')}</option>`).join('')}
+            ${din.portales.map((p) => `<option value="${esc(p.id)}" ${p.id === c.portalId ? 'selected' : ''}>${esc(nombreVertical(p))}</option>`).join('')}
           </select></label>
           <label>Planta donde se instala<select data-bind="cajas.${i}.plantaId">${opcionesPlantas(c.portalId, c.plantaId)}</select></label>
+          ${c.clase === 'CTO' ? `<label>Ubicación<input data-bind="cajas.${i}.ubicacion" value="${esc(c.ubicacion)}" list="dl-ubic" placeholder="RITI, RITU, cuarto de contadores…" autocapitalize="characters"></label>` : ''}
+          ${c.clase === 'CD' ? `<label>Va a la CTO<select data-bind="cajas.${i}.ctoId">
+            <option value="">—</option>
+            ${din.cajas.filter((x) => x.clase === 'CTO').map((x) => `<option value="${esc(x.id)}" ${x.id === c.ctoId ? 'selected' : ''}>CTO ${esc(x.codigo || '?')}</option>`).join('')}
+          </select></label>` : ''}
           ${c.clase === 'CD' ? `<label>Nº de fusiones${fus ? '' : ' (fusionador)'}<input data-bind="cajas.${i}.fusiones" value="${esc(c.fusiones)}" type="number" min="0" inputmode="numeric"></label>` : ''}
         </div>
         <div class="acciones derecha">
@@ -250,6 +262,7 @@
       ${din.portales.map((p, i) => `<div class="tarjeta portal">
         <div class="rejilla">
           ${campo('Portal', `portales.${i}.nombre`)}
+          <label>Nº de riser <small>(si el portal tiene varias verticales)</small><input data-bind="portales.${i}.vertical" value="${esc(p.vertical)}" inputmode="numeric" placeholder="1, 2, 3…"></label>
           <label>UIS<input data-bind="portales.${i}.uis" value="${esc(p.uis)}" placeholder="auto: ${R.uisPortal(p)}" inputmode="numeric"></label>
           <label>Riser<input data-bind="portales.${i}.riser" value="${esc(p.riser)}" list="dl-riser" autocapitalize="characters"></label>
           <label>Metros de riser${din.tipo === 'celador' ? '' : ' (celador)'}<input data-bind="portales.${i}.metros" value="${esc(p.metros)}" inputmode="decimal"></label>
@@ -273,6 +286,7 @@
         <button data-accion="planta-abajo" data-p="${i}">+ Planta abajo</button>
         <div class="acciones derecha">
           <button data-accion="generar-plantas" data-p="${i}">Generar plantas…</button>
+          <button data-accion="otra-vertical" data-p="${i}">+ Otra vertical en este portal</button>
           <button data-accion="duplicar-portal" data-p="${i}">Duplicar portal</button>
           <button class="peligro" data-accion="quitar-portal" data-p="${i}">Quitar portal</button>
         </div>
@@ -290,6 +304,8 @@
       if (cds.length) out.push(`Falta el nº de fusiones en: ${cds.map((c) => c.codigo || 'CD').join(', ')}`);
     }
     const sinUbic = din.cajas.filter((c) => !c.portalId);
+    const sinCto = din.cajas.filter((c) => c.clase === 'CD' && !c.ctoId);
+    if (sinCto.length && din.cajas.some((c) => c.clase === 'CTO')) out.push(`CD sin CTO asignada: ${sinCto.map((c) => c.codigo || 'CD').join(', ')}`);
     if (sinUbic.length) out.push(`Cajas sin portal: ${sinUbic.map((c) => `${c.clase} ${c.codigo || '?'}`).join(', ')}`);
     if (!din.nombre) out.push('Falta el nombre / dirección de la finca.');
     return out;
@@ -319,19 +335,31 @@
   const acciones = {
     'nuevo-contacto': () => din.contactos.push({ rol: '', nombre: '', telefono: '' }),
     'quitar-contacto': (d) => din.contactos.splice(+d.i, 1),
-    'nueva-cto': () => din.cajas.push({ id: uid(), clase: 'CTO', codigo: '', tipo: 'HTTB001', color: colorLibre(), portalId: din.portales[0]?.id || '', plantaId: '', fusiones: '' }),
-    'nueva-cd': () => din.cajas.push({ id: uid(), clase: 'CD', codigo: siguienteCD(), tipo: 'CDP8', color: colorLibre(), portalId: din.portales[0]?.id || '', plantaId: '', fusiones: '' }),
+    'nueva-cto': () => din.cajas.push({ id: uid(), clase: 'CTO', codigo: '', tipo: 'HTTB001', color: colorLibre(), portalId: din.portales[0]?.id || '', plantaId: '', fusiones: '', ubicacion: 'RITI' }),
+    'nueva-cd': () => din.cajas.push({ id: uid(), clase: 'CD', codigo: siguienteCD(), tipo: 'CDP8', color: colorLibre(), portalId: din.portales[0]?.id || '', plantaId: '', fusiones: '', ctoId: (din.cajas.find((c) => c.clase === 'CTO') || {}).id || '' }),
     'quitar-caja': (d) => {
       const c = din.cajas[+d.i];
       if (!confirm(`¿Quitar ${c.clase} ${c.codigo || ''}? Sus puertas quedarán sin caja.`)) return false;
       din.cajas.splice(+d.i, 1);
       for (const p of din.portales) for (const pl of p.plantas) for (const s of pl.puertas) if (s.cajaId === c.id) s.cajaId = '';
+      din.cajas.forEach((x) => { if (x.ctoId === c.id) x.ctoId = ''; });
     },
     color: (d) => { din.cajas[+d.i].color = d.color; },
     'nuevo-portal': () => {
       const ult = din.portales[din.portales.length - 1];
       const n = parseInt(ult?.nombre, 10);
       din.portales.push({ id: uid(), nombre: isNaN(n) ? '' : String(n + 1), uis: '', riser: ult?.riser || '', metros: '', plantas: [] });
+    },
+    'otra-vertical': (d) => {
+      const p = din.portales[+d.p];
+      const hermanas = din.portales.filter((x) => x.nombre === p.nombre);
+      if (!p.vertical) p.vertical = '1';
+      const max = Math.max(...hermanas.map((x) => parseInt(x.vertical, 10) || 1));
+      const ult = din.portales.indexOf(hermanas[hermanas.length - 1]);
+      din.portales.splice(ult + 1, 0, {
+        id: uid(), nombre: p.nombre, vertical: String(max + 1), uis: '', riser: p.riser, metros: '',
+        plantas: p.plantas.map((pl) => ({ id: uid(), nombre: pl.nombre, puertas: [{ texto: '', cajaId: '' }] })),
+      });
     },
     'duplicar-portal': (d) => {
       const p = din.portales[+d.p];
@@ -388,6 +416,8 @@
       if (f.atico.value.trim()) pl.push(mk(f.atico.value.trim().toUpperCase(), f.puertas.value.trim().toUpperCase()));
       for (let k = n; k >= 1; k--) pl.push(mk(f.formato.value === 'ord' ? `${k}º` : String(k), f.puertas.value.trim().toUpperCase()));
       if (f.baja.value.trim()) pl.push(mk(f.baja.value.trim().toUpperCase(), f.puertasBaja.value.trim().toUpperCase()));
+      const sot = Math.max(0, Math.min(6, parseInt(f.sotanos.value, 10) || 0));
+      for (let k = 1; k <= sot; k++) pl.push({ id: uid(), nombre: `-${k}`, puertas: [{ texto: '', cajaId: '' }] });
       din.cajas.forEach((c) => { if (p.plantas.some((x) => x.id === c.plantaId)) c.plantaId = ''; });
       p.plantas = pl;
       guardarPronto();

@@ -1,5 +1,5 @@
 /* Service worker: la app funciona sin conexión (en obra no siempre hay cobertura). */
-const VERSION = 'din-v1';
+const VERSION = 'din-v3';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/din-render.js', 'js/pdf.js', 'vendor/jspdf.umd.min.js',
