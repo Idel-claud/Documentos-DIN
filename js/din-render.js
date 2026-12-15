@@ -311,8 +311,14 @@
       // fila PLANTA: No. CDP | PLANTA
       campo(p, leftX, y0 - bxH / 2, leftW, bxH);
       campo(p, rightX, y0 - bxH / 2, rightW, bxH);
-      if (aqui.length) marcados(p, aqui.map((c) => ({ t: c.codigo, color: c.color })), leftX, y0 - bxH / 2, leftW, bxH, 9 * Math.max(s, 0.8));
-      if (planta) textoCaja(p, planta.nombre, rightX, y0 - bxH / 2, rightW, bxH, { size: 11 * Math.max(s, 0.8) });
+      // En la planta de una CTO se indica dónde está (RITI, RITU, cuarto de contadores…).
+      if (aqui.length) marcados(p, aqui.map((c) => ({ t: (c.clase === 'CTO' && txt(c.ubicacion)) || c.codigo, color: c.color })), leftX, y0 - bxH / 2, leftW, bxH, 9 * Math.max(s, 0.8));
+      if (planta) {
+        // El nombre de la planta lleva el color de la caja que la cubre (o de la instalada en ella si no hay puertas).
+        const seg = (planta.puertas || []).find((x) => txt(x.texto) && cajaPorId.get(x.cajaId));
+        const color = seg ? cajaPorId.get(seg.cajaId).color : aqui.length ? aqui[0].color : null;
+        marcados(p, [{ t: planta.nombre, color }], rightX, y0 - bxH / 2, rightW, bxH, 11 * Math.max(s, 0.8));
+      }
 
       // cuadro del riser
       p.rect(riserX - sq / 2, yS - sq / 2, sq, sq, { fill: C.fill, stroke: C.border, lw: 0.6 });
@@ -358,7 +364,8 @@
       campo(p, rightX, 723.5, rightW, 13);
       if (ctos.length) {
         const sinPlanta = ctos.find((c) => !c.plantaId && c.portalId === portal.id);
-        textoCaja(p, sinPlanta ? sinPlanta.tipo || 'CTO' : 'CTO', leftX, 723.5, leftW, 13, { size: 9 });
+        const pie = sinPlanta ? [txt(sinPlanta.tipo) || 'CTO', txt(sinPlanta.ubicacion)].filter(Boolean).join(' · ') : 'CTO';
+        textoCaja(p, pie, leftX, 723.5, leftW, 13, { size: 9 });
         marcados(p, ctos.map((c) => ({ t: c.codigo, color: c.color })), rightX, 723.5, rightW, 13, 10);
       }
     } else {

@@ -12,6 +12,7 @@
   const TIPOS_CAJA = ['CDP4', 'CDP8', 'HTTB001', 'HTTB002', 'MOD32', 'MOD48', 'RACKFTTH'];
   const RISERS = ['16 FO', '24 FO', '32 FO', '48 FO', 'RACKFTTH', 'A DEMANDA'];
   const ROLES = ['Presidente', 'Administrador', 'Portero', 'Conserje', 'Vecino'];
+  const UBICACIONES = ['RITI', 'RITU', 'CUARTO CONTADORES', 'REGISTRO', 'GARAJE', 'FACHADA'];
 
   // ------------------------------------------------------------- almacenamiento
 
@@ -47,7 +48,7 @@
     const din = Object.assign({}, base, d);
     din.id = d.id || uid();
     din.contactos = d.contactos || [];
-    din.cajas = (d.cajas || []).map((c) => Object.assign({ id: uid(), clase: 'CTO', codigo: '', tipo: '', color: R.PALETA[0], portalId: '', plantaId: '', fusiones: '', ctoId: '' }, c));
+    din.cajas = (d.cajas || []).map((c) => Object.assign({ id: uid(), clase: 'CTO', codigo: '', tipo: '', color: R.PALETA[0], portalId: '', plantaId: '', fusiones: '', ctoId: '', ubicacion: '' }, c));
     din.portales = (d.portales || []).map((p) => Object.assign({ id: uid(), nombre: '', vertical: '', uis: '', riser: '', metros: '' }, p, {
       plantas: (p.plantas || []).map((pl) => Object.assign({ id: uid(), nombre: '' }, pl, {
         puertas: (pl.puertas || []).map((s) => Object.assign({ texto: '', cajaId: '' }, s)),
@@ -151,6 +152,7 @@
   function datalists() {
     return `<datalist id="dl-tipos">${TIPOS_CAJA.map((t) => `<option value="${t}">`).join('')}</datalist>
       <datalist id="dl-riser">${RISERS.map((t) => `<option value="${t}">`).join('')}</datalist>
+      <datalist id="dl-ubic">${UBICACIONES.map((t) => `<option value="${t}">`).join('')}</datalist>
       <datalist id="dl-roles">${ROLES.map((t) => `<option value="${t}">`).join('')}</datalist>`;
   }
 
@@ -219,6 +221,7 @@
             ${din.portales.map((p) => `<option value="${esc(p.id)}" ${p.id === c.portalId ? 'selected' : ''}>${esc(nombreVertical(p))}</option>`).join('')}
           </select></label>
           <label>Planta donde se instala<select data-bind="cajas.${i}.plantaId">${opcionesPlantas(c.portalId, c.plantaId)}</select></label>
+          ${c.clase === 'CTO' ? `<label>Ubicación<input data-bind="cajas.${i}.ubicacion" value="${esc(c.ubicacion)}" list="dl-ubic" placeholder="RITI, RITU, cuarto de contadores…" autocapitalize="characters"></label>` : ''}
           ${c.clase === 'CD' ? `<label>Va a la CTO<select data-bind="cajas.${i}.ctoId">
             <option value="">—</option>
             ${din.cajas.filter((x) => x.clase === 'CTO').map((x) => `<option value="${esc(x.id)}" ${x.id === c.ctoId ? 'selected' : ''}>CTO ${esc(x.codigo || '?')}</option>`).join('')}
@@ -332,7 +335,7 @@
   const acciones = {
     'nuevo-contacto': () => din.contactos.push({ rol: '', nombre: '', telefono: '' }),
     'quitar-contacto': (d) => din.contactos.splice(+d.i, 1),
-    'nueva-cto': () => din.cajas.push({ id: uid(), clase: 'CTO', codigo: '', tipo: 'HTTB001', color: colorLibre(), portalId: din.portales[0]?.id || '', plantaId: '', fusiones: '' }),
+    'nueva-cto': () => din.cajas.push({ id: uid(), clase: 'CTO', codigo: '', tipo: 'HTTB001', color: colorLibre(), portalId: din.portales[0]?.id || '', plantaId: '', fusiones: '', ubicacion: 'RITI' }),
     'nueva-cd': () => din.cajas.push({ id: uid(), clase: 'CD', codigo: siguienteCD(), tipo: 'CDP8', color: colorLibre(), portalId: din.portales[0]?.id || '', plantaId: '', fusiones: '', ctoId: (din.cajas.find((c) => c.clase === 'CTO') || {}).id || '' }),
     'quitar-caja': (d) => {
       const c = din.cajas[+d.i];
@@ -413,6 +416,8 @@
       if (f.atico.value.trim()) pl.push(mk(f.atico.value.trim().toUpperCase(), f.puertas.value.trim().toUpperCase()));
       for (let k = n; k >= 1; k--) pl.push(mk(f.formato.value === 'ord' ? `${k}º` : String(k), f.puertas.value.trim().toUpperCase()));
       if (f.baja.value.trim()) pl.push(mk(f.baja.value.trim().toUpperCase(), f.puertasBaja.value.trim().toUpperCase()));
+      const sot = Math.max(0, Math.min(6, parseInt(f.sotanos.value, 10) || 0));
+      for (let k = 1; k <= sot; k++) pl.push({ id: uid(), nombre: `-${k}`, puertas: [{ texto: '', cajaId: '' }] });
       din.cajas.forEach((c) => { if (p.plantas.some((x) => x.id === c.plantaId)) c.plantaId = ''; });
       p.plantas = pl;
       guardarPronto();
