@@ -1,0 +1,214 @@
+{
+ "id": "ejemplo-222757",
+ "tipo": "fusionador",
+ "fecha": "2026-12-01",
+ "equipo": "FM22",
+ "gpon": "TORREMOLINOS Z15.1",
+ "localidad": "TORREMOLINOS",
+ "nombre": "AVENIDA PALMA DE MALLORCA 46-48-50 P1-2 Y 3",
+ "modulo": "",
+ "contactos": [
+  {
+   "rol": "Presidente",
+   "nombre": "Jesús",
+   "telefono": "625261845"
+  },
+  {
+   "rol": "Portero portal 3",
+   "nombre": "",
+   "telefono": "331"
+  }
+ ],
+ "notas": "",
+ "cajas": [
+  {
+   "id": "c1",
+   "clase": "CTO",
+   "codigo": "222757",
+   "tipo": "HTTB001",
+   "color": "#FFE94D",
+   "portalId": "p1",
+   "plantaId": "p1-3",
+   "fusiones": ""
+  },
+  {
+   "id": "c2",
+   "clase": "CTO",
+   "codigo": "222758",
+   "tipo": "HTTB001",
+   "color": "#4DD8F0",
+   "portalId": "p2",
+   "plantaId": "p2-3",
+   "fusiones": ""
+  },
+  {
+   "id": "c3",
+   "clase": "CTO",
+   "codigo": "222759",
+   "tipo": "HTTB002",
+   "color": "#F27FE6",
+   "portalId": "p3",
+   "plantaId": "p3-3",
+   "fusiones": ""
+  }
+ ],
+ "portales": [
+  {
+   "id": "p1",
+   "nombre": "1",
+   "uis": "11",
+   "riser": "A DEMANDA",
+   "metros": "",
+   "plantas": [
+    {
+     "id": "p1-0",
+     "nombre": "4º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p1-1",
+     "nombre": "3º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p1-2",
+     "nombre": "2º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p1-3",
+     "nombre": "1º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p1-4",
+     "nombre": "BAJA",
+     "puertas": [
+      {
+       "texto": "LOCALES 3",
+       "cajaId": "c1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "nombre": "2",
+   "uis": "8",
+   "riser": "A DEMANDA",
+   "metros": "",
+   "plantas": [
+    {
+     "id": "p2-0",
+     "nombre": "4º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c2"
+      }
+     ]
+    },
+    {
+     "id": "p2-1",
+     "nombre": "3º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c2"
+      }
+     ]
+    },
+    {
+     "id": "p2-2",
+     "nombre": "2º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c2"
+      }
+     ]
+    },
+    {
+     "id": "p2-3",
+     "nombre": "1º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "nombre": "3",
+   "uis": "8",
+   "riser": "A DEMANDA",
+   "metros": "",
+   "plantas": [
+    {
+     "id": "p3-0",
+     "nombre": "4º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c3"
+      }
+     ]
+    },
+    {
+     "id": "p3-1",
+     "nombre": "3º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c3"
+      }
+     ]
+    },
+    {
+     "id": "p3-2",
+     "nombre": "2º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c3"
+      }
+     ]
+    },
+    {
+     "id": "p3-3",
+     "nombre": "1º",
+     "puertas": [
+      {
+       "texto": "1-2",
+       "cajaId": "c3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

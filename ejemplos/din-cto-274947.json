@@ -1,0 +1,173 @@
+{
+ "id": "ejemplo-274947",
+ "tipo": "fusionador",
+ "fecha": "2026-12-10",
+ "equipo": "FM22",
+ "gpon": "TORROXY10.1",
+ "localidad": "MALAGA",
+ "nombre": "C/DUO SACAPUNTAS",
+ "modulo": "",
+ "contactos": [],
+ "notas": "",
+ "cajas": [
+  {
+   "id": "c1",
+   "clase": "CTO",
+   "codigo": "274947",
+   "tipo": "RACKFTTH",
+   "color": "#FFE94D",
+   "portalId": "p5",
+   "plantaId": "",
+   "fusiones": ""
+  }
+ ],
+ "portales": [
+  {
+   "id": "p4",
+   "nombre": "4",
+   "uis": "16",
+   "riser": "RACKFTTH",
+   "metros": "",
+   "plantas": [
+    {
+     "id": "p4-0",
+     "nombre": "ATICO",
+     "puertas": [
+      {
+       "texto": "A,B,C,D",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p4-1",
+     "nombre": "2",
+     "puertas": [
+      {
+       "texto": "A,B,C,D",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p4-2",
+     "nombre": "1",
+     "puertas": [
+      {
+       "texto": "A,B,C,D",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p4-3",
+     "nombre": "BAJO",
+     "puertas": [
+      {
+       "texto": "A,B,C,D",
+       "cajaId": "c1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "nombre": "5",
+   "uis": "16",
+   "riser": "RACKFTTH",
+   "metros": "",
+   "plantas": [
+    {
+     "id": "p5-0",
+     "nombre": "ATICO",
+     "puertas": [
+      {
+       "texto": "E,F,G,H",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p5-1",
+     "nombre": "2",
+     "puertas": [
+      {
+       "texto": "E,F,G,H",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p5-2",
+     "nombre": "1",
+     "puertas": [
+      {
+       "texto": "E,F,G,H",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p5-3",
+     "nombre": "BAJO",
+     "puertas": [
+      {
+       "texto": "E,F,G,H",
+       "cajaId": "c1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "nombre": "6",
+   "uis": "24",
+   "riser": "RACKFTTH",
+   "metros": "",
+   "plantas": [
+    {
+     "id": "p6-0",
+     "nombre": "ATICO",
+     "puertas": [
+      {
+       "texto": "I,J,K,L,M,N",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p6-1",
+     "nombre": "2",
+     "puertas": [
+      {
+       "texto": "I,J,K,L,M,N",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p6-2",
+     "nombre": "1",
+     "puertas": [
+      {
+       "texto": "I,J,K,L,M,N",
+       "cajaId": "c1"
+      }
+     ]
+    },
+    {
+     "id": "p6-3",
+     "nombre": "BAJO",
+     "puertas": [
+      {
+       "texto": "I,J,K,L,M,N",
+       "cajaId": "c1"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Documentos DIN</title>
+  <meta name="description" content="Genera el DIN (Informe de Verticales) de celador y fusionador">
+  <meta name="theme-color" content="#1a5aa8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="barra">
+    <button id="btn-volver" class="icono" hidden aria-label="Volver a la lista">&#8592;</button>
+    <h1 id="titulo">Documentos DIN</h1>
+    <span id="estado" class="estado"></span>
+  </header>
+
+  <!-- Lista de DIN guardados -->
+  <main id="vista-lista">
+    <div class="acciones">
+      <button id="btn-nuevo" class="primario">+ Nuevo DIN</button>
+      <label class="boton">Importar archivo .json<input id="input-importar" type="file" accept=".json,application/json" hidden multiple></label>
+    </div>
+    <input id="buscar" type="search" placeholder="Buscar por dirección, CTO, GPON…">
+    <ul id="lista" class="lista"></ul>
+    <p class="ayuda">Los DIN se guardan en este dispositivo. Para pasar un DIN del móvil a la oficina (o al revés), usa <b>Exportar .json</b> y ábrelo con <b>Importar</b>.</p>
+    <details class="ejemplos">
+      <summary>Cargar ejemplos</summary>
+      <button data-ejemplo="ejemplos/din-cto-222757.json">CTO 222757-222758-222759 (Torremolinos)</button>
+      <button data-ejemplo="ejemplos/din-cto-274947.json">CTO 274947 portales 4, 5, 6 (Málaga)</button>
+    </details>
+  </main>
+
+  <!-- Editor -->
+  <main id="vista-editor" hidden>
+    <nav class="pestanas">
+      <button data-tab="datos" class="activa">Datos</button>
+      <button data-tab="cajas">CTO / CD</button>
+      <button data-tab="portales">Portales</button>
+      <button data-tab="vista">PDF</button>
+    </nav>
+    <section id="tab-datos" class="tab"></section>
+    <section id="tab-cajas" class="tab" hidden></section>
+    <section id="tab-portales" class="tab" hidden></section>
+    <section id="tab-vista" class="tab" hidden>
+      <div class="acciones">
+        <button id="btn-pdf" class="primario">Descargar PDF</button>
+        <button id="btn-compartir" hidden>Compartir PDF</button>
+        <button id="btn-exportar">Exportar .json</button>
+      </div>
+      <div id="avisos" class="avisos"></div>
+      <div id="preview" class="preview"></div>
+    </section>
+  </main>
+
+  <dialog id="dlg-plantas">
+    <form method="dialog" class="formulario">
+      <h2>Generar plantas</h2>
+      <label>Planta baja <input name="baja" value="BAJO"></label>
+      <label>Nº de plantas sobre la baja <input name="n" type="number" min="0" max="60" value="4" inputmode="numeric"></label>
+      <label>Formato del nombre
+        <select name="formato">
+          <option value="ord">1º, 2º, 3º…</option>
+          <option value="num">1, 2, 3…</option>
+        </select>
+      </label>
+      <label>Ático (vacío si no hay) <input name="atico" placeholder="ATICO"></label>
+      <label>Puertas por planta <input name="puertas" placeholder="1-2 · A,B,C,D"></label>
+      <label>Puertas en la baja <input name="puertasBaja" placeholder="LOCALES 3"></label>
+      <label>Asignar a la caja <select name="caja"></select></label>
+      <p class="ayuda">Sustituye las plantas actuales de este portal.</p>
+      <div class="acciones">
+        <button value="cancel">Cancelar</button>
+        <button value="ok" class="primario">Generar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="js/din-render.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
